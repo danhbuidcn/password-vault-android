@@ -19,7 +19,16 @@ Owner (2026-12-23): "xong thì dùng key env để build lại" · "tự lấy k
 Vai: devops
 - [x] Kiểm việc 0 đã vào `main`; bump `versionCode` 12, `versionName` "0.6.2" trong `app/build.gradle.kts`; commit + `git push origin main`
 - [x] Commit ô tick wip, cây sạch; chạy `scripts/release.sh`
-- [ ] Kiểm `gh release view v0.6.2 -R danhbuidcn/password-vault-android` có APK; `apksigner verify --print-certs` ra SHA-256 `d30a8295…`
-- [ ] Ghi link release + đường dẫn APK `dist/` + SHA-256 vào Kết quả; commit + push
+- [x] Kiểm `gh release view v0.6.2 -R danhbuidcn/password-vault-android` có APK; `apksigner verify --print-certs` ra SHA-256 `d30a8295…`
+- [x] Ghi link release + đường dẫn APK `dist/` + SHA-256 vào Kết quả; commit + push
 
 ### Kết quả
+
+- Việc 0 đã trên `main` (PR #1). Bump 11→12 / 0.6.1→0.6.2, push, chạy `scripts/release.sh` (gradle 2 workers) → build OK.
+- Release: https://github.com/danhbuidcn/password-vault-android/releases/tag/v0.6.2 (có APK `pwvault-android-0.6.2-20261223.apk`)
+- APK local: `dist/pwvault-android-0.6.2-20261223.apk` (git-ignore)
+- SHA-256 chứng chỉ (apksigner): `d30a8295557d838ca47d013b1d1ebf905d23638363a6a525aa63b5f374fd4aa1` — khớp khoá release.
+- Lưu ý: apksigner cần JAVA_HOME (`~/development/jdk-17`), không có `java` trong PATH.
+- Quyết định tự chọn: giới hạn gradle bằng GRADLE_OPTS (workers 2, -Xmx2g).
+- Kinh nghiệm: không có gì mới.
+- Đã dọn: dừng gradle daemon; không còn server/emulator.
