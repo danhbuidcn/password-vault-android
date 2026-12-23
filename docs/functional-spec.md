@@ -38,6 +38,8 @@ App Android quản lý mật khẩu offline, lưu file mã hóa cục bộ, khô
 ## 6. Import
 - Import từ file CSV.
 - Import từ file Excel (.xlsx).
+- File import là file thường, không mã hoá, không hỏi mật khẩu file.
+- Settings có 2 mục "Tải file mẫu CSV" / "Tải file mẫu Excel": lưu file mẫu (cùng cột với Export, 2 dòng ví dụ giả) qua hộp chọn nơi lưu; import lại file mẫu chạy được ngay.
 - Cho phép map cột (tên, user, pass, url...) khi import.
 - Cảnh báo trùng lặp khi import.
 - Sau khi import xong, nhắc người dùng xóa file nguồn nếu là plaintext.

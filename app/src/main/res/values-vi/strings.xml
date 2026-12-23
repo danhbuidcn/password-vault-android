@@ -116,6 +116,10 @@
     <string name="warning_duplicate_password">Đang dùng chung với mục khác</string>
 
     <string name="import_cd">Import</string>
+    <string name="import_template_csv">Tải file mẫu CSV</string>
+    <string name="import_template_xlsx">Tải file mẫu Excel</string>
+    <string name="import_template_saved">Đã lưu file mẫu</string>
+    <string name="import_template_failed">Không lưu được file mẫu</string>
     <string name="import_title">Import mục vào Vault</string>
     <string name="import_reading">Đang đọc file…</string>
     <string name="import_failed">Không đọc được file này — kiểm tra định dạng rồi thử lại.</string>

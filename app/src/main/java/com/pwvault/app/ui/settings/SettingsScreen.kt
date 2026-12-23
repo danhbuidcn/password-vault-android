@@ -16,11 +16,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Dialpad
 import androidx.compose.material.icons.filled.FileDownload
 import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.Sell
+import androidx.compose.material.icons.filled.TableChart
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
@@ -70,6 +72,8 @@ fun SettingsScreen(
     onManageTags: () -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
+    onDownloadTemplateCsv: () -> Unit,
+    onDownloadTemplateXlsx: () -> Unit,
     viewModel: SettingsViewModel,
     onBack: () -> Unit,
 ) {
@@ -115,7 +119,7 @@ fun SettingsScreen(
             LanguageSection(selected = state.language, onSelect = viewModel::setLanguage)
 
             SettingsSectionTitle(R.string.settings_data_section)
-            DataSection(onManageTags, onExport, onImport)
+            DataSection(onManageTags, onExport, onImport, onDownloadTemplateCsv, onDownloadTemplateXlsx)
 
             TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth().padding(top = 24.dp)) {
                 Text(stringResource(R.string.vault_back_button))
@@ -371,6 +375,8 @@ private fun DataSection(
     onManageTags: () -> Unit,
     onExport: () -> Unit,
     onImport: () -> Unit,
+    onDownloadTemplateCsv: () -> Unit,
+    onDownloadTemplateXlsx: () -> Unit,
 ) {
     Column {
         SettingsIconRow(
@@ -387,6 +393,16 @@ private fun DataSection(
             icon = Icons.Filled.FileDownload,
             label = stringResource(R.string.import_cd),
             onClick = onImport,
+        )
+        SettingsIconRow(
+            icon = Icons.Filled.Description,
+            label = stringResource(R.string.import_template_csv),
+            onClick = onDownloadTemplateCsv,
+        )
+        SettingsIconRow(
+            icon = Icons.Filled.TableChart,
+            label = stringResource(R.string.import_template_xlsx),
+            onClick = onDownloadTemplateXlsx,
         )
     }
 }

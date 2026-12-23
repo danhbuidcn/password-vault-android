@@ -87,6 +87,8 @@ fun VaultScreen(
     onAuthenticateBiometricExport: () -> Unit,
     onPickExportDestination: (String) -> Unit,
     onPickImportSource: () -> Unit,
+    onDownloadTemplateCsv: () -> Unit,
+    onDownloadTemplateXlsx: () -> Unit,
 ) {
     var showPinDialog by remember { mutableStateOf(false) }
     var showTagManager by remember { mutableStateOf(false) }
@@ -133,6 +135,8 @@ fun VaultScreen(
                     showSettings = false
                     onPickImportSource()
                 },
+                onDownloadTemplateCsv = onDownloadTemplateCsv,
+                onDownloadTemplateXlsx = onDownloadTemplateXlsx,
                 viewModel = settingsViewModel,
                 onBack = { showSettings = false },
             )
