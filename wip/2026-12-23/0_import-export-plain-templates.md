@@ -41,10 +41,15 @@ Vai: dev
 ## Mục: Soát code
 Vai: tech-lead
 Phụ thuộc: Sửa Import / Export
-- [ ] Soát diff: mật khẩu không ra log, file mẫu không chứa dữ liệu thật, không còn đường mã hoá thừa
-- [ ] Sửa hoặc ghi lại việc cần sửa
+- [x] Soát diff: mật khẩu không ra log, file mẫu không chứa dữ liệu thật, không còn đường mã hoá thừa
+- [x] Sửa hoặc ghi lại việc cần sửa
 
 ### Kết quả
+- Soát diff `71de8df`: không có lỗi cần sửa, không đổi code.
+- Log: không có `Log.`/`println` trong `export/`, `importer/`. Không in mật khẩu.
+- File mẫu: toàn dữ liệu giả (`user@example.com`, `change-me-123`, `example.com`).
+- Mã hoá: grep `encrypt|cipher|AES|passphrase` trong export/import/UI chỉ ra 1 comment nói "unencrypted". Không còn đường mã hoá.
+- Ghi chú nhỏ (không sửa): xlsx dùng `'A' + c` cho tên cột, đúng tới 26 cột; mẫu chỉ ~9 cột nên ổn. `saveTemplate` bắt lỗi bằng `runCatching` rồi Toast, đủ dùng.
 
 ## Mục: Kiểm thử
 Vai: qa
