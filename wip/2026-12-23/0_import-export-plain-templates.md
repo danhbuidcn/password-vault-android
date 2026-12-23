@@ -54,7 +54,29 @@ Phụ thuộc: Sửa Import / Export
 ## Mục: Kiểm thử
 Vai: qa
 Phụ thuộc: Soát code
-- [ ] Chạy test + build debug; chạy app trên máy ảo nếu có: tải file mẫu CSV/Excel → import → export → import lại, ghi số dòng
-- [ ] Ghi kết quả + đường dẫn APK debug
+- [x] Chạy test + build debug; chạy app trên máy ảo nếu có: tải file mẫu CSV/Excel → import → export → import lại, ghi số dòng
+- [x] Ghi kết quả + đường dẫn APK debug
+
+### Kết quả
+- `./gradlew testDebugUnitTest assembleDebug`: BUILD SUCCESSFUL. Test: 3 chạy, 0 lỗi, 0 bỏ qua (`ImportTemplatesTest`).
+- Máy ảo: không chạy được (máy không có `adb`/emulator). Thay bằng test tự động: CSV mẫu → parse đúng 2 dòng; xlsx mẫu → cùng 2 dòng; CSV export → import lại giữ nguyên cột. Chưa thử tay nút tải mẫu (SAF) trên máy thật: owner cần thử.
+- APK debug: `app/build/outputs/apk/debug/app-debug.apk` (~31 MB). Không build bản ký (chưa có keystore).
+- Đã dọn: không có tiến trình hay file tạm.
+- Kinh nghiệm: không có gì mới.
 
 ### MR
+Title: feat: add downloadable CSV and Excel import templates
+
+Summary
+- Import/Export đã dùng file thường (CSV, xlsx), không mã hoá. Lỗi thật: chưa có file mẫu.
+- Thêm `ImportTemplates.kt`: tạo CSV mẫu (dùng `CsvExporter`, cột khớp) và xlsx mẫu (ZipOutputStream, không thêm thư viện), 2 dòng giả.
+- Settings: nút "Tải file mẫu CSV" / "Tải file mẫu Excel" (SAF CreateDocument), chuỗi en + vi.
+- Cập nhật `docs/functional-spec.md` mục 6.
+
+Impact
+- Chỉ thêm tính năng; Import/Export giữ nguyên hành vi.
+
+Note
+- Test: `testDebugUnitTest assembleDebug` xanh, 3/3 test mới. Chưa thử tay trên máy ảo/máy thật.
+- Chưa build bản ký (cần keystore của owner).
+

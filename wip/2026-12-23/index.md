@@ -2,4 +2,4 @@
 
 | Việc | Trạng thái | File |
 |---|---|---|
-| Import/Export file thường + file mẫu CSV/Excel | 🔄 worker ? | [0_import-export-plain-templates](0_import-export-plain-templates.md) |
+| Import/Export file thường + file mẫu CSV/Excel | ✅ xong | [0_import-export-plain-templates](0_import-export-plain-templates.md) |
