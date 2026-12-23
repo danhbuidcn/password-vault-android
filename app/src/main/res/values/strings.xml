@@ -116,6 +116,10 @@
     <string name="warning_duplicate_password">Used by another item</string>
 
     <string name="import_cd">Import</string>
+    <string name="import_template_csv">Download sample CSV file</string>
+    <string name="import_template_xlsx">Download sample Excel file</string>
+    <string name="import_template_saved">Sample file saved</string>
+    <string name="import_template_failed">Couldn\'t save the sample file</string>
     <string name="import_title">Import Vault Items</string>
     <string name="import_reading">Reading file…</string>
     <string name="import_failed">Couldn\'t read that file — check the format and try again.</string>

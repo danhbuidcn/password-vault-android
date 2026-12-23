@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,6 +42,9 @@ private val IMPORT_SOURCE_MIME_TYPES =
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     )
 
+private const val TEMPLATE_CSV_MIME_TYPE = "text/csv"
+private const val TEMPLATE_XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
 private enum class BiometricOperation { UNLOCK, SETUP, EXPORT, FORGOT_PIN }
 
 @AndroidEntryPoint
@@ -57,6 +61,8 @@ class MainActivity : FragmentActivity() {
     private lateinit var forgotPinPromptInfo: BiometricPrompt.PromptInfo
     private lateinit var exportDestinationLauncher: ActivityResultLauncher<String>
     private lateinit var importSourceLauncher: ActivityResultLauncher<Array<String>>
+    private lateinit var templateCsvLauncher: ActivityResultLauncher<String>
+    private lateinit var templateXlsxLauncher: ActivityResultLauncher<String>
     private lateinit var notificationPermissionLauncher: ActivityResultLauncher<String>
     private var pendingBiometricOperation = BiometricOperation.UNLOCK
 
@@ -102,6 +108,8 @@ class MainActivity : FragmentActivity() {
                     onForgotPin = if (canResetPinWithScreenLock) ::triggerForgotPin else null,
                     onPickExportDestination = { exportDestinationLauncher.launch(it) },
                     onPickImportSource = { importSourceLauncher.launch(IMPORT_SOURCE_MIME_TYPES) },
+                    onDownloadTemplateCsv = { templateCsvLauncher.launch("pwvault-import-template.csv") },
+                    onDownloadTemplateXlsx = { templateXlsxLauncher.launch("pwvault-import-template.xlsx") },
                 )
             }
         }
@@ -116,7 +124,20 @@ class MainActivity : FragmentActivity() {
             registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                 importViewModel.onFilePicked(uri)
             }
+        templateCsvLauncher =
+            registerForActivityResult(ActivityResultContracts.CreateDocument(TEMPLATE_CSV_MIME_TYPE)) { uri ->
+                importViewModel.saveTemplate(uri, xlsx = false, onResult = ::showTemplateResult)
+            }
+        templateXlsxLauncher =
+            registerForActivityResult(ActivityResultContracts.CreateDocument(TEMPLATE_XLSX_MIME_TYPE)) { uri ->
+                importViewModel.saveTemplate(uri, xlsx = true, onResult = ::showTemplateResult)
+            }
         notificationPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    }
+
+    private fun showTemplateResult(ok: Boolean) {
+        val message = if (ok) R.string.import_template_saved else R.string.import_template_failed
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -233,6 +254,8 @@ private fun PwVaultApp(
     onForgotPin: (() -> Unit)?,
     onPickExportDestination: (String) -> Unit,
     onPickImportSource: () -> Unit,
+    onDownloadTemplateCsv: () -> Unit,
+    onDownloadTemplateXlsx: () -> Unit,
 ) {
     when (val state = unlockViewModel.state.collectAsState().value) {
         is UnlockUiState.Loading -> Unit
@@ -279,6 +302,8 @@ private fun PwVaultApp(
                 onAuthenticateBiometricExport = onAuthenticateBiometricExport,
                 onPickExportDestination = onPickExportDestination,
                 onPickImportSource = onPickImportSource,
+                onDownloadTemplateCsv = onDownloadTemplateCsv,
+                onDownloadTemplateXlsx = onDownloadTemplateXlsx,
             )
     }
 }

@@ -22,6 +22,7 @@ import com.pwvault.app.export.CSV_COLUMN_USERNAME
 import com.pwvault.app.export.CSV_CUSTOM_FIELD_LABEL_SEPARATOR
 import com.pwvault.app.export.CSV_CUSTOM_FIELD_SEPARATOR
 import com.pwvault.app.export.CSV_TAG_SEPARATOR
+import com.pwvault.app.export.ImportTemplates
 import com.pwvault.app.importer.CsvImportParser
 import com.pwvault.app.importer.ImportDuplicateDetector
 import com.pwvault.app.importer.ImportedRow
@@ -115,6 +116,26 @@ class ImportViewModel
                     } else {
                         autoMapped(rows)
                     }
+            }
+        }
+
+        /** Writes the sample CSV or Excel file to [uri] (chosen via the system save dialog); reports success to [onResult]. */
+        fun saveTemplate(
+            uri: Uri?,
+            xlsx: Boolean,
+            onResult: (Boolean) -> Unit,
+        ) {
+            if (uri == null) return
+            viewModelScope.launch {
+                val ok =
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val bytes = if (xlsx) ImportTemplates.xlsx() else ImportTemplates.csv().toByteArray()
+                            context.contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
+                                ?: error("Couldn't open destination")
+                        }.isSuccess
+                    }
+                onResult(ok)
             }
         }
 
