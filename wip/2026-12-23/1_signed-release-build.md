@@ -18,7 +18,7 @@ Owner (2026-12-23): "xong thì dùng key env để build lại" · "tự lấy k
 ## Mục: Release 0.6.2
 Vai: devops
 - [x] Kiểm việc 0 đã vào `main`; bump `versionCode` 12, `versionName` "0.6.2" trong `app/build.gradle.kts`; commit + `git push origin main`
-- [ ] Commit ô tick wip, cây sạch; chạy `scripts/release.sh`
+- [x] Commit ô tick wip, cây sạch; chạy `scripts/release.sh`
 - [ ] Kiểm `gh release view v0.6.2 -R danhbuidcn/password-vault-android` có APK; `apksigner verify --print-certs` ra SHA-256 `d30a8295…`
 - [ ] Ghi link release + đường dẫn APK `dist/` + SHA-256 vào Kết quả; commit + push
 
